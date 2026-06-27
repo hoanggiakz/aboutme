@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Apple-Inspired Portfolio CMS
 
-## Getting Started
+A single Next.js 15 full-stack portfolio app with a small owner-facing CMS. It is designed for Vercel Hobby, Neon or Supabase Postgres, and Cloudinary Free.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 App Router, TypeScript, TailwindCSS
+- Shadcn-style UI primitives
+- Prisma ORM with PostgreSQL
+- Custom JWT cookie auth
+- React Hook Form, Zod, TipTap, dnd-kit
+- Framer Motion, GSAP, Lenis
+- Cloudinary uploads for images and resume PDFs
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy environment variables:
+
+```bash
+cp .env.example .env
+```
+
+3. Set `DATABASE_URL`, `AUTH_SECRET`, and Cloudinary credentials in `.env`.
+
+4. Run the database migration:
+
+```bash
+npm run prisma:migrate
+```
+
+5. Seed demo content and the admin user:
+
+```bash
+npm run prisma:seed
+```
+
+Default seed login uses `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` from `.env`. The example email is `hoanggiakz@gmail.com`; set a strong private password before seeding a real database.
+
+6. Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` for the public portfolio and `http://localhost:3000/admin/login` for the CMS.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## CMS Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edit hero, about, projects, skills, timeline, resume, and SEO
+- Draft and Published status
+- Published-only public rendering
+- Drag-and-drop ordering for projects, skills, and timeline items
+- Cloudinary image uploads and resume PDF uploads
+- TipTap rich text editing for the About section
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a Vercel project from this repository.
+2. Create a Neon Free or Supabase Free PostgreSQL database.
+3. Create a Cloudinary Free account.
+4. Add all `.env.example` variables in Vercel Project Settings.
+5. Run migrations against production:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx prisma migrate deploy
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+6. Seed production once if needed:
 
-## Deploy on Vercel
+```bash
+npx tsx prisma/seed.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app deploys as one Next.js application. Public pages use ISR/cache revalidation and admin pages are dynamic.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `DEPLOYMENT.md` for the full deployment checklist and production environment variable list.
+
+## Useful Commands
+
+```bash
+npm run lint
+npm run build
+npm run prisma:validate
+npm run prisma:generate
+```

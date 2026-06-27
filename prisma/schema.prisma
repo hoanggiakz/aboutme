@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  publicId     String
+  url          String
+  secureUrl    String
+  resourceType String
+  format       String?
+  bytes        Int?
+  width        Int?
+  height       Int?
+  altText      String?
+  createdAt    DateTime @default(now())
+}
+
+model HeroSection {
+  id                String        @id @default(cuid())
+  title             String
+  subtitle          String?
+  description       String
+  imageUrl          String?
+  primaryCtaLabel   String?
+  primaryCtaHref    String?
+  secondaryCtaLabel String?
+  secondaryCtaHref  String?
+  order             Int           @default(0)
+  status            ContentStatus @default(DRAFT)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  publishedAt       DateTime?
+}
+
+model AboutSection {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  content     String
+  imageUrl    String?
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  publishedAt DateTime?
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  description String
+  content     String?
+  imageUrl    String?
+  liveUrl     String?
+  repoUrl     String?
+  tags        String[]      @default([])
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  publishedAt DateTime?
+}
+
+model Skill {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  description String?
+  category    String?
+  icon        String?
+  proficiency Int           @default(75)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  publishedAt DateTime?
+}
+
+model TimelineItem {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  description String
+  content     String?
+  company     String?
+  location    String?
+  startDate   DateTime?
+  endDate     DateTime?
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  publishedAt DateTime?
+}
+
+model Resume {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  fileUrl     String
+  fileName    String?
+  version     String?
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  publishedAt DateTime?
+}
+
+model SeoSetting {
+  id           String   @id @default(cuid())
+  page         String   @unique
+  title        String
+  description  String
+  ogImage      String?
+  keywords     String[] @default([])
+  canonicalUrl String?
+  noIndex      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

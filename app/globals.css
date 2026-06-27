@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --ring: #0071e3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #050505;
+  --foreground: #f5f5f5;
+  --card: #0f0f10;
+  --card-foreground: #f5f5f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --input: #3f3f46;
+  --primary: #f5f5f5;
+  --primary-foreground: #050505;
+  --accent: #151a20;
+  --accent-foreground: #f8fafc;
+  --ring: #2997ff;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #0071e3;
+  color: white;
+}
+
+.prose-lite h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.prose-lite p {
+  color: var(--muted-foreground);
+  line-height: 1.8;
+  margin: 0.8rem 0;
+}
+
+.prose-lite ul {
+  color: var(--muted-foreground);
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+
+.prose-lite a {
+  color: #0071e3;
+  text-decoration: none;
+}
+
+.glass-nav {
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
 }
